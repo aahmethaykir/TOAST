@@ -1,0 +1,26 @@
+# Python 3.12, CUDA 12.8 (versions used for the paper)
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0
+rfdetr==1.7.1
+ultralytics==8.4.51
+pycocotools==2.0.11
+numpy==2.4.4
+pillow==12.2.0
+opencv-python==4.13.0.92
+scipy==1.17.1
+scikit-image==0.26.0
+matplotlib==3.10.9
+PyYAML==6.0.3
+fade-python==1.0.0
+onnx==1.21.0
+onnxruntime-gpu==1.26.0
+tensorrt==10.16.1.11
+pycuda==2026.1
+cupy-cuda12x==14.1.1
+# needed by the cloned dehazer repos (DehazeFormer, DEA-Net, CoA, IPC-Dehaze)
+einops==0.8.2
+timm==1.0.27
+pyiqa==0.1.15.post2
+lmdb==2.2.0
+tqdm==4.67.3

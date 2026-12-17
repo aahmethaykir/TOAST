@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Model weights, exported engines and run outputs
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.engine
+*.npy
+runs/
+data/
