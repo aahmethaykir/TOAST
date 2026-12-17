@@ -56,7 +56,7 @@ def fig_when():
             ax.annotate(f"{v:.2f}", (xi, v), xytext=off, textcoords="offset points",
                         ha="center", fontsize=4.8, color=SET_C[k])
     ax.axhline(N.BEST_DA["fcs"], color=S.BLUE, ls="--", lw=0.8)
-    ax.text(0.55, N.BEST_DA["fcs"] + 0.4, "best domain adaptation on Foggy Cityscapes (59.5)", fontsize=5.2,
+    ax.text(0.55, N.BEST_DA["fcs"] + 0.4, "best domain adaptation on Foggy Cityscapes (60.5)", fontsize=5.2,
             color=S.BLUE, va="bottom")
     ax.axhline(N.BEST_DA["acdc"], color=S.VERMIL, ls=":", lw=0.9)
     ax.text(6.35, N.BEST_DA["acdc"] - 0.4, "best domain adaptation on ACDC (70.5)", fontsize=5.2, color=S.VERMIL,

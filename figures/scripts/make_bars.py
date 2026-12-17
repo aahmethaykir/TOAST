@@ -158,7 +158,7 @@ DEF_AP = "AP50: average precision at 50% box overlap (VOC rule), in percent."
 
 def fig_fcs():
     fig, ax = plt.subplots(figsize=(S.COL1 * 0.55, 5.6))
-    hbar(ax, rows_fcs(), 40, 80, N.BEST_DA["fcs"], "best domain adaptation 59.5",
+    hbar(ax, rows_fcs(), 40, 80, N.BEST_DA["fcs"], "best domain adaptation 60.5",
          "Foggy Cityscapes, densest fog (500 images)")
     legend(fig, ["ours", "ours_tta", "da", "src", "indomain", "other"], y=0.02, x=0.25)
     note(fig, DEF_AP + "\n* reported inside another paper. † fog density not stated. Our clear-image RF-DETR runs never see a fog image.",
@@ -196,7 +196,7 @@ def fig_all():
     fig = plt.figure(figsize=(6.4, 6.0))
     gs = fig.add_gridspec(2, 3, height_ratios=[ur, u - ur], wspace=1.15, hspace=0.75)
     a0, a1, a2 = fig.add_subplot(gs[:, 0]), fig.add_subplot(gs[:, 1]), fig.add_subplot(gs[0, 2])
-    hbar(a0, rf, 40, 80, N.BEST_DA["fcs"], "best domain adaptation 59.5", "(a) Foggy Cityscapes\n(synthetic, densest fog)",
+    hbar(a0, rf, 40, 80, N.BEST_DA["fcs"], "best domain adaptation 60.5", "(a) Foggy Cityscapes\n(synthetic, densest fog)",
          units=u)
     hbar(a1, ra, 60, 86, N.BEST_ANY["acdc"], "best published 73.7", "(b) ACDC\n(real fog)", units=u)
     a1.axvline(N.BEST_DA["acdc"], color=S.ORANGE, ls=":", lw=1.0, zorder=0)

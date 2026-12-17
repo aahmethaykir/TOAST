@@ -45,6 +45,7 @@ RTTS_OURS = {
 # ---------------------------------------------------------------- literature rows (verified)
 # (label, detector, protocol, value, year, source)
 LIT_FCS = [
+    ("DA-F2F", "Faster R-CNN, ResNet-50", "da", 60.5, 2026, "LBA: oh2026daf2f Tab. 1 (beta 0.02, 1024x2048)"),
     ("GCHQ", "YOLOv7", "da", 59.5, 2024, "LBA: zhao2024revisiting Tab. 1"),
     ("CLDA-YOLO", "YOLOv8-L", "da", 58.6, 2024, "LB: qiu2024cldayolo"),
     ("CLDA-YOLO", "YOLOv5-L", "da", 57.7, 2024, "LB: qiu2024cldayolo"),
@@ -89,8 +90,8 @@ LIT_RTTS = [
 ]
 # Dehazing front-ends, three-seed means (BODY): six of eight published front-ends cost 1.4 to 2.7.
 DEHAZE_3SEED_RANGE = (1.4, 2.7)
-BEST_DA = {"fcs": 59.5, "acdc": 70.5, "rtts": 61.55}  # best DA / joint row per benchmark (same protocol)
-BEST_ANY = {"fcs": 59.5, "acdc": 73.7, "rtts": 61.55}  # best published row of any kind (same protocol)
+BEST_DA = {"fcs": 60.5, "acdc": 70.5, "rtts": 61.55}  # best DA / joint row per benchmark (same protocol)
+BEST_ANY = {"fcs": 60.5, "acdc": 73.7, "rtts": 61.55}  # best published row of any kind (same protocol)
 
 # ---------------------------------------------------------------- exploratory inference-size sweep (NOTES)
 # RF-DETR-M trained at 576 px, square test sizes; the metric as recorded in the notes (the first number printed by

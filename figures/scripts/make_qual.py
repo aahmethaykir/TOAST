@@ -143,7 +143,7 @@ def fig_teaser():
     ax = fig.add_subplot(gs[1, :])
     o = N.OURS
     groups = [
-        ("Foggy Cityscapes, densest fog", [("Best domain\nadaptation\n(GCHQ)", N.BEST_DA["fcs"], "da"),
+        ("Foggy Cityscapes, densest fog", [("Best domain\nadaptation\n(DA-F2F)", N.BEST_DA["fcs"], "da"),
                                            ("RF-DETR-M,\none pass", o["M"][0][1], "ours"),
                                            ("RF-DETR\nensemble", o["ML"][0][1], "ours_tta")]),
         ("ACDC, real fog", [("Best domain\nadaptation\n(HieraJEPA)", N.BEST_DA["acdc"], "da"),
