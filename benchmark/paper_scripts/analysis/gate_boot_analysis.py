@@ -1,6 +1,6 @@
 """Offline gate + uncertainty analysis on the per-image stats.
 
-For each dataset (RTTS test, FD33) and detector (fog-naive / fog-trained / mixed):
+For each dataset (RTTS test, FD33) and detector (dehazed-trained 'clean' / fog-trained / mixed):
   * always-raw / always-DCP+g / always-selective / gated variants, each as mAP50 and delta vs raw,
     with a paired image-level bootstrap 95% CI (B resamples, same resample for every config);
   * gates: test-quantile Q75 (transductive), held-out threshold (RTTS: Q75 of the RTTS

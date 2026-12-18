@@ -1,4 +1,6 @@
 """Cityscapes and Foggy Cityscapes labels in YOLO format, and the clear training set (clean_only).
+The RF-DETR runs train on clean_only. The YOLO26-m run yolo26m_clean_only-4 of the dehazing test does not: it was
+trained on Foggy Cityscapes beta 0.01 images dehazed by DCP + gamma.
 
 Step 1 (once): COCO files from the gtFine instance masks, eight instance classes:
     cd cityscapes_to_coco && python main.py --datadir ~/dehaze_bench/foggy_cs_native --outdir ~/dehaze_bench/foggy_cs_native/coco

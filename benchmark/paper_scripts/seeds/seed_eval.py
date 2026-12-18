@@ -1,13 +1,13 @@
-"""Multi-seed evaluation (protocol fixed before any new seed existed). Seeds 1 and 2 of the in-domain RTTS detector (abc_A_raw) and of the fog-naive Cityscapes detector
-(yolo26m_clean_only-4) are evaluated with the SAME protocols as seed 0:
+"""Multi-seed evaluation (protocol fixed before any new seed existed). Seeds 1 and 2 of the in-domain RTTS detector (abc_A_raw) and of the Cityscapes detector
+(yolo26m_clean_only-4, trained on Foggy Cityscapes beta 0.01 images dehazed by DCP + gamma) are evaluated with the SAME protocols as seed 0:
   * in-domain : the nine front-ends of Table rttsdehaze (best.pt, imgsz 1024, batch 8, ultralytics val defaults) and
                 the FADE / proxy gated rows (held-out RTTS-train Q75 thresholds) - as rttsdehaze_perimage.py
                 and rttsdehaze_boot.py;
-  * real fog  : fog-naive TensorRT engine (imgsz 1024, batch 16, conf 0.001, IoU 0.7) on RTTS 649, Foggy Driving 33
+  * real fog  : TensorRT engine of that Cityscapes detector (imgsz 1024, batch 16, conf 0.001, IoU 0.7) on RTTS 649, Foggy Driving 33
                 and ACDC-fog 500, raw and selective, gated with the one pair of RTTS-train thresholds - as
                 perimage_stats.py and gate_boot_analysis.py;
   * synthetic : Foggy Cityscapes val (492 scenes x 3 densities), pooled and beta = 0.02, scene-level bootstrap;
-  * safety    : person / car AP of the fog-naive detector on the FADE-gated RTTS frames.
+  * safety    : person / car AP of the Cityscapes detector on the FADE-gated RTTS frames.
 Seed 0 is re-run on exactly the same inputs (a reproduction check against the paper's per-image files, and the
 consistent base for the three-seed means). Per-image stats go to benchmark/results/perimage/seeds/ (the seed-0 files
 of the paper are never written). The learned dehazers' RTTS outputs were deleted after the paper runs; `gen`
@@ -345,10 +345,10 @@ def step_post():
              "", "| # | Reading | Values | Result |", "|---|---|---|---|",
              f"| 1 | Selective is the only real-time dehazer within 1 mAP point of raw (in-domain) | selective {r1_sel:+.3f}; "
              + "; ".join(f"{k} {v:+.3f}" for k, v in r1_o.items()) + f" | {'HOLDS' if ok1 else 'FAILS'} |",
-             "| 2 | The gate keeps the fog-naive detector within 1.2 points (RTTS, ACDC, Foggy Driving) | "
+             "| 2 | The gate keeps the Cityscapes detector within 1.2 points (RTTS, ACDC, Foggy Driving) | "
              + "; ".join(f"{ds} {c.replace('gated_', '')} {v:+.3f}" for (ds, c), v in gated.items())
              + f" | {'HOLDS' if ok2 else 'FAILS'} |",
-             "| 3 | Selective dehazing helps a fog-naive detector on synthetic fog (pooled delta > 0 for every seed) | "
+             "| 3 | Selective dehazing helps the Cityscapes detector on synthetic fog (pooled delta > 0 for every seed) | "
              + "; ".join(f"s{s} {v:+.3f}" for s, v in pooled.items()) + f" | {'HOLDS' if ok3 else 'FAILS'} |", "",
              "Per-seed values and SDs: benchmark/results/seeds_summary.csv; per-seed CIs: seeds_detail.csv."]
     (RES / "seeds_readings.md").write_text("\n".join(lines) + "\n")

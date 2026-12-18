@@ -2,7 +2,7 @@
 Take RTTS test images (FADE already scored -> dense/light strata), dehaze with
 raw/uniform/selective, evaluate with the Foggy-Cityscapes-trained engines
 (clean/no_dcp/mixed). Mirror of the Foggy Driving analysis, on RTTS.
-Q: on FADE-dense real RTTS frames, does selective dehazing help the (fog-naive) model?"""
+Q: on FADE-dense real RTTS frames, does selective dehazing help the 'clean' model (trained on DCP+gamma-dehazed Foggy Cityscapes)?"""
 import csv, shutil
 from pathlib import Path
 import cv2, numpy as np, yaml
